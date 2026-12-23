@@ -1,0 +1,32 @@
+{
+  "signature": {
+    "id": "WmKXu-bzygo",
+    "photographer": "Viktor Forgacs",
+    "profile": "https://unsplash.com/@sonance",
+    "page": "https://unsplash.com/photos/cooked-foods-WmKXu-bzygo",
+    "description": "cooked foods",
+    "source": "Unsplash",
+    "licence": "https://unsplash.com/license",
+    "stock": true
+  },
+  "cafe": {
+    "id": "cdV6wL_Eoy4",
+    "photographer": "KWON JUNHO",
+    "profile": "https://unsplash.com/@juno1412",
+    "page": "https://unsplash.com/photos/brown-wooden-table-with-chairs-cdV6wL_Eoy4",
+    "description": "brown wooden table with chairs",
+    "source": "Unsplash",
+    "licence": "https://unsplash.com/license",
+    "stock": true
+  },
+  "dining": {
+    "id": "5Q-7kgG7xbo",
+    "photographer": "Abhishek Sanwa Limbu",
+    "profile": "https://unsplash.com/@abhishek_sanwa",
+    "page": "https://unsplash.com/photos/cooked-rice-with-vegetables-on-plate-5Q-7kgG7xbo",
+    "description": "cooked rice with vegetables on plate",
+    "source": "Unsplash",
+    "licence": "https://unsplash.com/license",
+    "stock": true
+  }
+}
