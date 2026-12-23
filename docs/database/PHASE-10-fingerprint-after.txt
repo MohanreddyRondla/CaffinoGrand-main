@@ -1,0 +1,59 @@
+Pager usage is off.
+NOTICE:  audit_logs                           |    977 | 10c757e333742c6ca033635ec5fdf17c
+NOTICE:  booking_payments                     |      0 | -
+NOTICE:  business_hours                       |      3 | c1c91c2a95cff5c234c16fa52c6b9ad2
+NOTICE:  coupon_redemptions                   |      0 | -
+NOTICE:  coupons                              |      0 | -
+NOTICE:  customer_addresses                   |      1 | c9005d15701a8b5decc70466f6fcf4b5
+NOTICE:  customer_notification_preferences    |     19 | 9328cf7d2dabcfd883d7f5796b206196
+NOTICE:  customers                            |     99 | 001f1a51fef8963baf216faeefbe5daa
+NOTICE:  flyway_schema_history                |     16 | 76ad39e01b61ed7237ca2fc6d87db572
+NOTICE:  food_categories                      |      0 | -
+NOTICE:  menu_customizations                  |      0 | -
+NOTICE:  menu_item_availability               |      0 | -
+NOTICE:  menu_items                           |      0 | -
+NOTICE:  notifications                        |      0 | -
+NOTICE:  order_item_customizations            |      0 | -
+NOTICE:  order_items                          |      1 | 423e9d324e6227e41e85851254b34fc6
+NOTICE:  order_status_history                 |      5 | b0eeb70d017f4f60698494093c389718
+NOTICE:  orders                               |      1 | 19930dae5f3c0c49bf187f2c270cbcd0
+NOTICE:  party_hall_booking_history           |      0 | -
+NOTICE:  party_hall_bookings                  |      0 | -
+NOTICE:  party_hall_packages                  |      1 | 1d3da61f914f97196fbdbc34972cba6a
+NOTICE:  party_halls                          |      1 | a229d93740e6d887f768ba4bca63193e
+NOTICE:  payment_reconciliation_reports       |      2 | 52a004d2d55dd1ae974455aefc73f6e9
+NOTICE:  payment_transactions                 |      4 | acadb87a483ddce5120eeea172feae9a
+NOTICE:  payment_webhook_events               |     14 | f7ae64efdfc8ef51f1cb26046458864e
+NOTICE:  payments                             |      1 | 5757281a98fddaea713d51b97f21b170
+NOTICE:  permissions                          |     33 | 05bf60424ae07bad955e8d5f668a97ac
+NOTICE:  pickup_details                       |      1 | 14b92265e9773ee958773e0c1e5aaa81
+NOTICE:  refunds                              |      8 | da06cb56d4bc62f5db789e625bc3615f
+NOTICE:  restaurant_settings                  |      1 | 0dfe2326e963642e350e189b622e3023
+NOTICE:  restaurant_tables                    |      2 | 63afac6af7bebf7d396e2b054dd1d60d
+NOTICE:  reviews                              |      0 | -
+NOTICE:  role_permissions                     |     62 | 194e8c59ea0083c8ce595b5e08ce1100
+NOTICE:  roles                                |      4 | 536784a75527c4af4caab1124ac70910
+NOTICE:  staff                                |      1 | ad6afd5d56910defb62b2bdf8d922788
+NOTICE:  staff_notification_preferences       |      0 | -
+NOTICE:  table_booking_history                |      1 | 402230a067e2d21b1a51fd4cb09dd9aa
+NOTICE:  table_booking_tables                 |      1 | 865efa3056103e8f1a59ae0c245c3e2d
+NOTICE:  table_bookings                       |      1 | 254289fb6731fb39854461c9f9bd49d0
+NOTICE:  user_roles                           |    100 | 666b89118adf0ce53fb14dd5fc9e3e67
+NOTICE:  users                                |    100 | cfbb76ad479771d5f35b1fcd65aa1dea
+NOTICE:  verification_codes                   |    103 | 3ea0385247a9913cc6139e36c8f47b02
+DO
+order28|d38d82f107d4a9d5d30c1de96d55cd44
+order28_items|1|423e9d324e6227e41e85851254b34fc6
+order28_history|5|3a092f19a741c87774ef9486d1e1d403
+order28_payments|1|5757281a98fddaea713d51b97f21b170
+order28_transactions|4|e0d321e86b4c5ecc2b63c46b9b1e087f
+order28_refunds|8|d5f12b30d0811ca89fd90c9bdc2eba5a
+order28_webhooks|7|f8d99354a47cbc7dd12f3b887cdcd290
+switches|t|t|t|f|f|t|t|t
+hours|PARTY_HALL|6|09:01:00|23:37:00|t
+hours|TABLE_BOOKING|6|08:00:00|16:00:00|f
+hours|TABLE_BOOKING|7|09:20:00|18:30:00|t
+halls|Party Hall|t||15
+dbs|caffino_grand
+dbs|postgres
+flyway|16|9
