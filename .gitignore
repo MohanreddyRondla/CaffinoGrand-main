@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Build output (apps have their own .gitignore too)
+node_modules/
+target/
+.next/
+
+# Database and file backups (contain customer data)
+backups/

@@ -1,0 +1,19 @@
+# Production profile: activate with SPRING_PROFILES_ACTIVE=prod.
+# Secrets come only from the environment (Docker / VPS), never from files in the repository.
+# Do not ship a .env file next to the jar in production.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true   # always HTTPS behind Cloudflare and Nginx
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

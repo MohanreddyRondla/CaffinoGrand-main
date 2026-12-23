@@ -1,0 +1,26 @@
+# Local development profile: activate with SPRING_PROFILES_ACTIVE=local.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false   # http://localhost has no HTTPS
+
+caffino:
+  sms:
+    provider: ${SMS_PROVIDER:DEVELOPMENT}   # OTPs are written to the API log, never sent
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    in.caffinogrand: DEBUG
+    org.flywaydb: INFO
