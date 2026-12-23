@@ -1,0 +1,175 @@
+# Caffino Grand API configuration.
+# Every secret and environment-specific value comes from environment variables.
+# For local development, copy .env.example to .env at the repository root.
+
+spring:
+  application:
+    name: caffino-api
+  config:
+    # Local development: read the repo-root .env (run from apps/api) or a .env next to the jar.
+    import:
+      - optional:file:../../.env[.properties]
+      - optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/${POSTGRES_DB:caffino_grand}
+    username: ${POSTGRES_USER:caffino}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      pool-name: caffino-pool
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 10000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by Flyway. Hibernate only checks that entities match it.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+    validate-on-migrate: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 2s
+
+  session:
+    # Server-side sessions in Redis. "indexed" lets us find and revoke all sessions of a user.
+    data:
+      redis:
+        repository-type: indexed
+        namespace: caffino:session
+    timeout: ${CUSTOMER_SESSION_IDLE:P7D}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:caffino}
+    password: ${RABBITMQ_PASSWORD}
+    virtual-host: ${RABBITMQ_VHOST:/}
+
+  jackson:
+    time-zone: UTC
+
+server:
+  port: ${API_PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    session:
+      cookie:
+        name: CG_SESSION
+        http-only: true
+        same-site: lax
+        # Secure by default (HTTPS only). The local profile turns it off for http://localhost.
+        secure: ${SESSION_COOKIE_SECURE:true}
+        path: /
+
+caffino:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  ordering:
+    # Required. Server-side secret for deriving pickup handover codes (HMAC-SHA256), at least 32 characters.
+    handover-secret: ${HANDOVER_CODE_SECRET:}
+    handover-max-attempts: ${HANDOVER_MAX_ATTEMPTS:5}
+    handover-attempt-window: ${HANDOVER_ATTEMPT_WINDOW:PT15M}
+    cart-ttl: ${CUSTOMER_CART_TTL:P7D}
+  razorpay:
+    # Online payments (Phase 9). Test Mode only: live keys (rzp_live_) are refused unless
+    # CAFFINO_PAYMENTS_LIVE_APPROVED=true, which is NOT approved. Leave all three empty to keep
+    # online payment off. The key secret and webhook secret never leave the server.
+    enabled: ${RAZORPAY_ENABLED:true}
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    api-base-url: ${RAZORPAY_API_BASE_URL:https://api.razorpay.com}
+    live-approved: ${CAFFINO_PAYMENTS_LIVE_APPROVED:false}
+    allow-wallets: ${RAZORPAY_ALLOW_WALLETS:false}
+    # X-Refund-Idempotency header (Razorpay idempotent refunds). Off: not enabled on every account. Refunds stay
+    # duplicate-safe without it (unique receipt per refund + look-up by receipt before any retry).
+    refund-idempotency-header: ${RAZORPAY_REFUND_IDEMPOTENCY_HEADER:false}
+  payments:
+    jobs-enabled: ${PAYMENT_JOBS_ENABLED:true}
+    # How long an unpaid online food order waits for payment before it is cancelled (approved: 15 minutes).
+    pending-order-window: ${PAYMENT_PENDING_ORDER_WINDOW:PT15M}
+    expiry-sweep: PT1M
+    reconcile-sweep: PT10M
+    reconcile-stale-after: PT5M
+    reconcile-lookback: P3D
+    authorized-alert-after: PT30M
+    # Daily reconciliation summary (06:00 India time).
+    daily-summary-cron: "0 0 6 * * *"
+    daily-summary-zone: Asia/Kolkata
+  auth:
+    otp:
+      # Required. Server-side secret for hashing OTPs (HMAC-SHA256), at least 32 characters.
+      hmac-secret: ${OTP_HMAC_SECRET:}
+      ttl: ${OTP_TTL:PT5M}
+      max-attempts: ${OTP_MAX_ATTEMPTS:5}
+      resend-cooldown: ${OTP_RESEND_COOLDOWN:PT60S}
+      max-sends-per-phone-per-hour: ${OTP_MAX_SENDS_PER_HOUR:5}
+    customer-session:
+      idle-timeout: ${CUSTOMER_SESSION_IDLE:P7D}
+      absolute-timeout: ${CUSTOMER_SESSION_ABSOLUTE:P30D}
+    staff-session:
+      idle-timeout: ${STAFF_SESSION_IDLE:PT8H}
+      absolute-timeout: ${STAFF_SESSION_ABSOLUTE:PT12H}
+    lockout:
+      max-failed-attempts: ${STAFF_LOCKOUT_ATTEMPTS:5}
+      duration: ${STAFF_LOCKOUT_DURATION:PT15M}
+  sms:
+    # DISABLED until an SMS provider is approved. DEVELOPMENT is for local use only (refused in prod).
+    provider: ${SMS_PROVIDER:DISABLED}
+    sender-id: ${SMS_SENDER_ID:}
+    dlt-entity-id: ${SMS_DLT_ENTITY_ID:}
+    api-base-url: ${SMS_API_BASE_URL:}
+    api-key: ${SMS_API_KEY:}
+    login-otp:
+      dlt-template-id: ${SMS_DLT_TEMPLATE_LOGIN_OTP:}
+  bootstrap:
+    # One-time first Owner account; see .env.example. Empty = do nothing.
+    owner-email: ${BOOTSTRAP_OWNER_EMAIL:}
+    owner-password: ${BOOTSTRAP_OWNER_PASSWORD:}
+    owner-name: ${BOOTSTRAP_OWNER_NAME:Owner}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: ${HEALTH_SHOW_DETAILS:never}
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+
+logging:
+  level:
+    root: INFO
+    in.caffinogrand: ${APP_LOG_LEVEL:INFO}

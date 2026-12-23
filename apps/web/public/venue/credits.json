@@ -1,0 +1,22 @@
+{
+  "table": {
+    "id": "yQYtdkKOLnQ",
+    "photographer": "Antonio Araujo",
+    "profile": "https://unsplash.com/@antonioaaaraujo",
+    "page": "https://unsplash.com/photos/cozy-restaurant-interior-with-tables-and-seating-yQYtdkKOLnQ",
+    "description": "Cozy restaurant interior with tables and seating",
+    "source": "Unsplash",
+    "licence": "https://unsplash.com/license",
+    "stock": true
+  },
+  "party-hall": {
+    "id": "TAhT28V-HWI",
+    "photographer": "Manya Sivanandam",
+    "profile": "https://unsplash.com/@manyasivanandam",
+    "page": "https://unsplash.com/photos/elegant-event-room-with-floral-centerpieces-and-warm-orange-lighting-TAhT28V-HWI",
+    "description": "Elegant event room with floral centerpieces and warm orange lighting",
+    "source": "Unsplash",
+    "licence": "https://unsplash.com/license",
+    "stock": true
+  }
+}

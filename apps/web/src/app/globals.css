@@ -1,0 +1,628 @@
+@import "tailwindcss";
+
+/*
+ * Caffino Grand design tokens.
+ * Source of truth: designs/1 - Foundations.html (colour, typography, spacing, radius, elevation).
+ * Use these utilities (bg-brand-green, text-ink, rounded-lg, shadow-md ...) instead of raw hex values.
+ */
+@theme {
+  /* Brand */
+  --color-brand-green: #3f7256;        /* color.base.green.500 */
+  --color-brand-green-deep: #173a2a;   /* color.base.green.900 */
+  --color-brand-green-700: #2b5a42;    /* color.base.green.700 */
+  --color-brand-green-soft: #e4eee8;   /* color.base.green.100 */
+  --color-brand-gold: #fbd034;         /* color.base.gold.500 */
+  --color-brand-gold-hover: #e6b91a;   /* color.base.gold.600 */
+  --color-brand-gold-soft: #fef5d2;    /* color.base.gold.100 */
+  /* Gold as readable text on a light surface (e.g. "Admin" in the staff sign-in heading). gold.500 is
+     only 1.6:1 on white, so the accent darkens to 4.73:1 white — AA for any size, and it still reads gold. */
+  --color-brand-gold-deep: #9a6a00;
+  --color-brand-gold-ink: #835a00;     /* small gold text on cream and warm white: 5.4:1 on cream */
+  /* Hover for soft-green controls (quantity stepper). */
+  --color-brand-green-soft-hover: #d3e3da;
+  /* The short aliases --color-gold-soft / --color-green-soft were removed in Phase 9.5 Step 1:
+     use bg-brand-gold-soft / bg-brand-green-soft. */
+
+  /* Neutrals */
+  --color-white: #ffffff;              /* color.base.neutral.0 */
+  /* Warm cream theme (customer site): cream is the page background, warm white the lighter alternate
+     section, white the cards, line the borders. The admin uses the same tokens. */
+  --color-warm-white: #fbf8f2;         /* color.base.neutral.50 — alternate section background */
+  --color-cream: #f5f0e8;              /* color.base.neutral.100 — main page background */
+  --color-line: #e8dfd2;               /* color.base.neutral.300 — borders; 1.33:1 on white (see DESIGN-FOUNDATION.md) */
+  /* Decorative grey: borders, icons, disabled controls, strike-through decoration. NOT for readable
+     text (3.30:1 on white, 2.93:1 on cream fails WCAG AA). */
+  --color-grey: #8a8f89;               /* color.base.neutral.500 */
+  /* Secondary text: captions, hints, meta, placeholders, table headers.
+     5.37:1 white · 5.28:1 warm white · 4.77:1 cream · 4.52:1 green-soft · 4.91:1 gold-soft. */
+  --color-muted: #676c66;
+  --color-ink-soft: #555a55;           /* color.base.neutral.700 */
+  --color-ink: #292d29;                /* color.base.neutral.900 */
+
+  /* Status and food markers.
+     success / warning are fills, borders, bars and icons. Text in those tones uses the -ink
+     variants, which pass AA on their own -bg and on white. */
+  --color-success: #2e7d4f;
+  --color-success-hover: #256a42;      /* WhatsApp button hover */
+  --color-success-ink: #287047;        /* 5.24:1 on success-bg · 6.00:1 white */
+  --color-success-bg: #e5f3ea;
+  --color-warning: #a86a12;
+  --color-warning-ink: #8f5e0f;        /* 4.98:1 on warning-bg · 5.56:1 white */
+  --color-warning-bg: #fdf1dc;
+  --color-error: #c0392b;
+  --color-error-hover: #a33024;        /* danger button hover */
+  --color-error-bg: #fceae8;
+  --color-info: #2563a8;
+  --color-info-bg: #e7f0fa;
+  --color-veg: #1e8e3e;
+  --color-nonveg: #b3261e;
+
+  /* Keyboard focus ring (see the :focus-visible rule below).
+     On light surfaces: deep green, 12.54:1 white · 11.15:1 cream · 8.46:1 gold.
+     On green surfaces: gold, 8.46:1 deep green · 5.36:1 green-700 · 3.78:1 brand green. */
+  --color-focus-ring: #173a2a;
+  --color-focus-ring-on-dark: #fbd034;
+
+  /* Typography (see docs/design/DESIGN-FOUNDATION.md):
+     - Customer site: Playfair Display (font-display) for page and section headings; Inter for body,
+       captions, labels and controls.
+     - Admin: Inter for everything, including headings.
+     - Money: always Inter 700 with tabular figures (the `money` utility); never Playfair, so the ₹ glyph
+       renders correctly. Format "₹200" (no space). */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-display: 56px;
+  --text-display--line-height: 1.1;
+  --text-h1: 44px;
+  --text-h1--line-height: 1.15;
+  --text-h2: 36px;
+  --text-h2--line-height: 1.2;
+  --text-h3: 28px;
+  --text-h3--line-height: 1.25;
+  --text-h4: 22px;
+  --text-h4--line-height: 1.3;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-label: 13px;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.2px;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;   /* spec: Caption 12 / 1.4 */
+  --text-price: 20px;
+  --text-price--line-height: 1.2;     /* spec: Price 20 / 1.2 */
+  --text-price-lg: 28px;
+  --text-price-lg--line-height: 1.2;  /* spec: Price Large 28 / 1.2 */
+
+  /* Component heights from the spec (use h-btn-sm, h-chip, h-appbar). */
+  --spacing-btn-sm: 35px;   /* Button sm */
+  --spacing-chip: 33px;     /* filter / category chip */
+  --spacing-appbar: 57px;   /* mobile app bar (customer and admin) */
+  --spacing-topbar: 84px;   /* admin desktop top bar */
+
+  /* Radius: sm 4, md 8, lg 12, xl 16, 2xl 24, full = pill */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+
+  /* Elevation (Foundations: charcoal #292D29 at 8% / 10% / 14%) */
+  /* Layered, soft, green-tinted shadows (UI consistency pass): one scale for cards, panels and raised states. */
+  --shadow-sm: 0 1px 2px rgb(20 40 30 / 0.06), 0 1px 3px rgb(20 40 30 / 0.08);
+  --shadow-md: 0 4px 12px rgb(20 40 30 / 0.08), 0 2px 4px rgb(20 40 30 / 0.06);
+  --shadow-lg: 0 16px 32px rgb(20 40 30 / 0.14), 0 6px 12px rgb(20 40 30 / 0.08);
+  /* Under a gold button on hover. */
+  --shadow-gold: 0 8px 20px rgb(251 208 52 / 0.35);
+  /* Staff sign-in card on the deep-green panel: a tight contact shadow plus two soft, wide layers. */
+  --shadow-auth-card: 0 1px 2px 0 rgb(8 22 15 / 0.1), 0 10px 24px -8px rgb(8 22 15 / 0.22), 0 28px 56px -20px rgb(8 22 15 / 0.3);
+  --shadow-auth-card-hover: 0 1px 2px 0 rgb(8 22 15 / 0.1), 0 14px 32px -8px rgb(8 22 15 / 0.26), 0 36px 72px -20px rgb(8 22 15 / 0.36);
+
+  /*
+   * Motion (Phase 9.5 Step 9). Short and functional only: 150ms for colour feedback and exits, 200ms for
+   * entrances, 250ms max. (The customer website's scroll reveals and hero entrance are the one exception: they
+   * live in their own block near the end of this file, with their own limits.) Ease-out on enter (fast start, soft landing), ease-in on exit. Nothing loops except
+   * loading indicators, and everything is switched off under prefers-reduced-motion (see the end of this file).
+   */
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Customer motion (second pass): hover and state changes / entrances and photo zoom / small pops only. */
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --animate-toast-in: toast-in 200ms var(--ease-enter);
+  --animate-menu-in: menu-in 150ms var(--ease-enter);
+  --animate-badge-bump: badge-bump 250ms var(--ease-spring);
+
+  @keyframes toast-in {
+    from { opacity: 0; translate: 0 -8px; }
+  }
+  @keyframes menu-in {
+    from { opacity: 0; translate: 0 -4px; }
+  }
+  /*
+   * Section entrance: fade and rise 8px in, one after another (stagger utility below).
+   * Fill is "backwards" (the start state holds during a stagger delay), not "both": an animation that keeps
+   * filling after it ends leaves the element in its own stacking layer for good, and a dropdown list opened
+   * inside it would then be painted underneath the sections that follow.
+   */
+  --animate-rise-in: rise-in 200ms var(--ease-enter) backwards;
+  /* Empty-state icon: settles in once from 85% (no loop). */
+  --animate-pop-in: pop-in 250ms var(--ease-enter) backwards;
+  @keyframes rise-in {
+    from { opacity: 0; translate: 0 8px; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; scale: 0.95; }
+  }
+  /* Staff sign-in: the brand logo settles in from 96% once (no bounce). */
+  --animate-brand-in: brand-in 250ms var(--ease-enter) both;
+  @keyframes brand-in {
+    from { opacity: 0; scale: 0.96; }
+  }
+
+  /* Cart count after Add to Cart: one gentle pulse, no bounce. */
+  @keyframes badge-bump {
+    40% { scale: 1.25; }
+  }
+
+  /* Breakpoints. Design frames: mobile 390, tablet 768, desktop 1440. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1440px;
+}
+
+/* The approved designs are light-only. */
+:root {
+  color-scheme: light;
+
+  /* Layout */
+  --container-max: 1440px;
+  --gutter: 16px; /* mobile (390 frame) */
+  --header-height: 72px; /* mobile app bar */
+  --admin-sidebar-width: 248px;
+  --admin-content-max: 1600px; /* admin content stops growing on very wide screens */
+
+  /* Z-index scale: use z-(--z-header) etc., never ad-hoc numbers. */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-header: 40;
+  --z-fab: 45; /* WhatsApp button */
+  --z-drawer: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-overlay: 80; /* full-page loading overlay */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px; /* tablet frame */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 120px; /* desktop frame: 1440 − 2×120 = 1200 content */
+    --header-height: 88px;
+  }
+}
+
+/* Page container used by every customer section: full-bleed background, centred content. */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Eyebrow label (the design's "overline" style, 12/600, 2px tracking, uppercase): "RESTAURANT · DINING · CELEBRATIONS", "ADMIN".
+   Named "eyebrow" because Tailwind's built-in `overline` utility draws a text-decoration line. */
+@utility eyebrow {
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/*
+ * Safe areas (Phase 9.5 Step 3). The viewport uses viewport-fit=cover (app/layout.tsx), so on phones
+ * with a notch or home indicator these keep content clear of them. env() is 0 everywhere else.
+ */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+dialog {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+/* Bottom padding of mobile sticky action bars: 20px plus the home-indicator area. */
+@utility pb-safe-bar {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+/*
+ * Mobile sticky action bars carry data-sticky-actions. While one is on the page, the WhatsApp button
+ * moves up above it, so it never covers "Proceed to Checkout", "Place Order" or "I've arrived".
+ * The bar is 12 + 48 + 20 px tall (plus the safe area); 16px gap above it.
+ */
+@media (max-width: 767px) {
+  body:has([data-sticky-actions]) [data-whatsapp-fab] {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+/* Bars marked data-sticky-actions="lg" stay visible up to 1024px (e.g. the table-booking summary bar). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  body:has([data-sticky-actions="lg"]) [data-whatsapp-fab] {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+/*
+ * While such a bar is on the page, a field that receives focus (Tab, or tapping "next" on the phone
+ * keyboard) is scrolled to rest above the bar instead of underneath it.
+ */
+@media (max-width: 767px) {
+  html:has([data-sticky-actions]) {
+    scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  html:has([data-sticky-actions="lg"]) {
+    scroll-padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+}
+
+/*
+ * Raised link cards (food, category and account cards): on hover the card rises 2px while its shadow
+ * deepens (the card adds hover:shadow-md). Mouse and trackpad only; with reduced motion only the shadow changes.
+ */
+@utility hover-lift {
+  transition-property: box-shadow, translate;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-enter);
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -2px;
+    }
+  }
+}
+
+/*
+ * Staggered entrance: an element with --stagger: n starts its entrance animation n × 30ms late, so a row of
+ * cards appears one after another. Keep n ≤ 5, so everything is in place in about a third of a second.
+ */
+@utility stagger {
+  animation-delay: calc(var(--stagger, 0) * 30ms);
+}
+
+/* Money: Inter 700 with tabular figures. Size comes from text-price / text-price-lg / text-body etc. */
+@utility money {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Keyboard focus (mouse clicks don't show it).
+ *
+ * This rule is deliberately unlayered, so it wins over component utility classes
+ * (focus-visible:outline-*, outline-none): every focusable element gets the same 2px solid ring with a
+ * 2px gap, and no component can accidentally remove it.
+ *
+ * The ring colour follows the surface the element sits on. Containers with a green background switch
+ * the ring to gold; light containers switch it back to deep green. The element's own background is
+ * ignored (a green button on a white page keeps the deep-green ring, because the ring is drawn on the
+ * page around it). Containers with only a responsive background (md:bg-…) are not detected.
+ */
+:root {
+  --focus-ring: var(--color-focus-ring);
+}
+
+:where(.bg-brand-green-deep, .bg-brand-green-700, .bg-brand-green):not(a, button, input, select, textarea, summary) {
+  --focus-ring: var(--color-focus-ring-on-dark);
+}
+
+:where(
+    .bg-white, .bg-warm-white, .bg-cream, .bg-brand-green-soft, .bg-brand-gold-soft, .bg-brand-gold,
+    .bg-success-bg, .bg-warning-bg, .bg-error-bg, .bg-info-bg
+  ):not(a, button, input, select, textarea, summary) {
+  --focus-ring: var(--color-focus-ring);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Interaction feedback (Phase 9.5 Step 9): every link, button and summary eases its colour, border, shadow
+ * and opacity changes over 150ms, so hover, pressed and selected states feel the same everywhere. Base layer
+ * with zero specificity: a component's own transition-* utility always wins. The focus ring (outline) is
+ * deliberately not transitioned, so it appears at once.
+ */
+@layer base {
+  :where(a, button, summary) {
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/*
+ * Dialogs and drawers (ui/Modal.tsx sets data-motion). Native <dialog> enter and exit with @starting-style
+ * and allow-discrete: the backdrop fades, a modal rises 8px, a drawer slides 24px in from its edge.
+ * Enter 200ms, exit 150ms. While closing, the dialog no longer takes clicks. Browsers without
+ * @starting-style simply show and hide the dialog without motion. Not applied with reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-motion],
+  dialog[data-motion]::backdrop {
+    transition-property: opacity, translate, overlay, display;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-exit);
+    transition-behavior: allow-discrete;
+  }
+  dialog[data-motion][open],
+  dialog[data-motion][open]::backdrop {
+    transition-duration: 200ms;
+    transition-timing-function: var(--ease-enter);
+  }
+  dialog[data-motion]:not([open]),
+  dialog[data-motion]:not([open])::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+  dialog[data-motion="modal"]:not([open]) { translate: 0 8px; }
+  dialog[data-motion="drawer-right"]:not([open]) { translate: 24px 0; }
+  dialog[data-motion="drawer-left"]:not([open]) { translate: -24px 0; }
+  @starting-style {
+    dialog[data-motion][open],
+    dialog[data-motion][open]::backdrop { opacity: 0; }
+    dialog[data-motion="modal"][open] { translate: 0 8px; }
+    dialog[data-motion="drawer-right"][open] { translate: 24px 0; }
+    dialog[data-motion="drawer-left"][open] { translate: -24px 0; }
+  }
+}
+
+/*
+ * Admin settings: the section rail scrolls sideways without a scrollbar, and a section's cards rise in one
+ * after another when the section changes (entrance only; switched off with reduced motion by the rule below).
+ */
+.settings-rail { scrollbar-width: none; }
+.settings-rail::-webkit-scrollbar { display: none; }
+.settings-section .settings-card { animation: rise-in 220ms var(--ease-enter) backwards; }
+.settings-section .settings-card:nth-of-type(2) { animation-delay: 50ms; }
+.settings-section > :nth-child(2) .settings-card, .settings-section > .settings-card:nth-child(2) { animation-delay: 50ms; }
+/*
+ * Hero photo carousel (home/HeroCarousel.tsx) on the cream page: a hairline edge, a close contact shadow and two
+ * long, soft drops, so the photo lifts clearly off the cream background.
+ */
+.hero-shadow {
+  box-shadow:
+    0 0 0 1px rgb(20 40 30 / 0.06),
+    0 2px 4px rgb(20 40 30 / 0.1),
+    0 18px 36px -10px rgb(20 40 30 / 0.3),
+    0 44px 80px -28px rgb(20 40 30 / 0.38);
+}
+/* Carousel track: no scrollbar (arrows, drag, swipe, keyboard and the progress bar show the position instead). */
+.carousel-track { scrollbar-width: none; overscroll-behavior-x: contain; }
+.carousel-track::-webkit-scrollbar { display: none; }
+/* Photo placeholder while loading: a soft shimmer that stops with reduced motion (global rule below). */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+/* Map (components/maps): Leaflet with the site's type, a pin without the default icon box, and a softer popup. */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-cream);
+}
+.cg-map-pin {
+  background: none;
+  border: 0;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.3));
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  color: var(--color-ink);
+}
+.leaflet-popup-content {
+  margin: 12px 16px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.leaflet-container a {
+  color: var(--color-brand-green);
+}
+/*
+ * Customer website motion (scroll reveals, word reveals, hero entrance, soft parallax).
+ * Everything here animates opacity and transform only, plays once, and sits inside the "no-preference" query:
+ * with reduced motion none of it applies, so nothing is ever hidden or moved.
+ * Timings: card hover 300ms, photo zoom 700ms, reveals 700ms, hero sequence about 1s in total, 55–110ms staggers.
+ * Every transition names its properties (never "all"); only opacity, translate and scale move.
+ */
+
+/*
+ * Product card (food/FoodCard.tsx, grid layout). On hover (mouse or trackpad only) the card rises 4px and a
+ * deep shadow fades in. The deep shadow lives on ::after and only its opacity changes, so the browser never
+ * repaints a shadow per frame; the photo zooms inside its own clipped, rounded wrapper.
+ */
+.product-card {
+  transition: translate 300ms var(--ease-smooth), border-color 300ms var(--ease-smooth);
+}
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms var(--ease-smooth);
+}
+.product-card:focus-within {
+  border-color: color-mix(in srgb, var(--color-brand-gold) 40%, var(--color-line));
+}
+.product-card:focus-within::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    border-color: color-mix(in srgb, var(--color-brand-gold) 40%, var(--color-line));
+    will-change: translate;
+  }
+  .product-card:hover::after { opacity: 1; }
+}
+.reveal-word {
+  display: inline-block; /* so a single word can move; words still wrap at the spaces between them */
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Blocks (ui/Reveal.tsx): hidden only while "pending", i.e. below the screen and waiting to be scrolled to. */
+  [data-reveal="up"],
+  [data-reveal="fade"],
+  [data-reveal="scale"] {
+    transition:
+      opacity 700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      translate 700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      scale 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+  [data-reveal-state="pending"]:is([data-reveal="up"], [data-reveal="fade"], [data-reveal="scale"]) {
+    opacity: 0;
+    transition: none;
+  }
+  [data-reveal="up"][data-reveal-state="pending"] { translate: 0 20px; }
+  [data-reveal="scale"][data-reveal-state="pending"] { scale: 0.96; }
+
+  /* Headings word by word (RevealText): on scroll … */
+  [data-reveal="words"] .reveal-word {
+    transition: opacity 500ms var(--ease-enter), translate 500ms var(--ease-enter);
+    transition-delay: calc(var(--i, 0) * 55ms);
+  }
+  [data-reveal="words"][data-reveal-state="pending"] .reveal-word {
+    opacity: 0;
+    translate: 0 0.45em;
+    transition: none;
+  }
+  /* … or on load, for the heading at the top of a page. */
+  [data-reveal-immediate] .reveal-word {
+    animation: word-in 600ms var(--ease-enter) backwards;
+    animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  }
+  @keyframes word-in {
+    from { opacity: 0; translate: 0 0.45em; }
+  }
+
+  /* Hero entrance: overline, supporting text and buttons follow the heading (set --stagger: 0, 1, 2 …). */
+  .hero-in {
+    animation: hero-in 700ms var(--ease-enter) backwards;
+    animation-delay: calc(var(--stagger, 0) * 110ms);
+  }
+  @keyframes hero-in {
+    from { opacity: 0; translate: 0 18px; }
+  }
+  .hero-image-in {
+    animation: hero-image-in 900ms var(--ease-enter) backwards 150ms;
+  }
+  /* The photo fades in while rising 16px (and settling from very slightly large). */
+  @keyframes hero-image-in {
+    from { opacity: 0; translate: 0 16px; scale: 1.02; }
+  }
+  /* Customer notifications: the bell gives one short ring when something new arrives, and list cards rise in. */
+  .bell-ring { animation: bell-ring 600ms var(--ease-smooth); transform-origin: 50% 10%; }
+  @keyframes bell-ring {
+    20% { rotate: 14deg; }
+    45% { rotate: -11deg; }
+    70% { rotate: 6deg; }
+  }
+  .notification-list > .notification-item { animation: rise-in 300ms var(--ease-enter) backwards; }
+  .notification-list > .notification-item:nth-child(2) { animation-delay: 40ms; }
+  .notification-list > .notification-item:nth-child(3) { animation-delay: 80ms; }
+  .notification-list > .notification-item:nth-child(n + 4) { animation-delay: 120ms; }
+
+  /* Photos fade in when they have loaded, and zoom slowly when their card is hovered (food/FoodImage.tsx). */
+  .image-fade {
+    transition: opacity 300ms var(--ease-smooth), scale 700ms var(--ease-out-expo);
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .product-card:hover { translate: 0 -4px; }
+  }
+  /*
+   * Touch screens have no hover, so a press gives the response instead: while a card is held it rises 2px, its
+   * shadow deepens and the photo zooms, and it settles back on release.
+   */
+  @media (hover: none), (pointer: coarse) {
+    .product-card:active { translate: 0 -2px; }
+    .product-card:active::after { opacity: 1; }
+    .product-card:active .image-fade { scale: 1.05; }
+  }
+
+  /*
+   * Card rows (ui/Carousel.tsx inside a Reveal): when the row scrolls into view its cards rise in one after
+   * another, 70ms apart, the first six only (the rest are off screen sideways). Works the same on every screen.
+   */
+  [data-reveal] .carousel-track > li {
+    transition: opacity 700ms var(--ease-out-expo), translate 700ms var(--ease-out-expo);
+    transition-delay: calc(var(--card, 0) * 70ms);
+  }
+  [data-reveal] .carousel-track > li:nth-child(2) { --card: 1; }
+  [data-reveal] .carousel-track > li:nth-child(3) { --card: 2; }
+  [data-reveal] .carousel-track > li:nth-child(4) { --card: 3; }
+  [data-reveal] .carousel-track > li:nth-child(5) { --card: 4; }
+  [data-reveal] .carousel-track > li:nth-child(6) { --card: 5; }
+  [data-reveal] .carousel-track > li:nth-child(n + 7) { --card: 6; }
+  [data-reveal-state="pending"] .carousel-track > li {
+    opacity: 0;
+    translate: 0 24px;
+    transition: none;
+  }
+
+  /*
+   * Soft parallax, tied to the scroll position by the browser (no script, no scroll listener). Only where the
+   * browser supports scroll-driven animations; elsewhere the element simply stays still.
+   */
+  @supports (animation-timeline: scroll()) {
+    /*
+     * Desktop only (side-by-side hero, 1280px+), where the photo has room to move. On phones and tablets the
+     * photo sits directly above the service strip, and drifting down would push it under that card.
+     */
+    @media (min-width: 1280px) {
+      .parallax-soft {
+        animation: parallax-soft linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 700px;
+      }
+    }
+    @keyframes parallax-soft {
+      to { translate: 0 32px; }
+    }
+  }
+}
+/*
+ * Reduced motion: no transitions, and animations run once in an instant instead of looping (a looping
+ * 0.01ms animation flickers). Skeletons then rest as a plain cream block and the spinner as a still ring,
+ * so loading stays visible; it is also announced through aria-busy / role="status".
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--color-warm-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}

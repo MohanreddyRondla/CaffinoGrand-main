@@ -1,0 +1,260 @@
+{
+  "strict": false,
+  "overlays": [
+    {
+      "name": "customer menu drawer (390)",
+      "reduced": false,
+      "open": {
+        "frames": 31,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 19,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "customer menu drawer (390)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 7,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "account dropdown (1440)",
+      "reduced": false,
+      "open": {
+        "frames": 31,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 3,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": null,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "log-out confirmation (1440)",
+      "reduced": false,
+      "open": {
+        "frames": 27,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 71,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "admin drawer (390)",
+      "reduced": false,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 8,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "account dropdown (1440)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 2,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": null,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "log-out confirmation (1440)",
+      "reduced": true,
+      "open": {
+        "frames": 28,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 67,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "admin drawer (390)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 9,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    }
+  ],
+  "hover": [
+    {
+      "reduced": false,
+      "rest": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.08) 0px 1px 3px 0px"
+      },
+      "hovered": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.1) 0px 4px 16px 0px"
+      }
+    },
+    {
+      "reduced": true,
+      "rest": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.08) 0px 1px 3px 0px"
+      },
+      "hovered": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.1) 0px 4px 16px 0px"
+      }
+    }
+  ],
+  "badge": [
+    {
+      "reduced": false,
+      "scales": [
+        "none"
+      ]
+    },
+    {
+      "reduced": true,
+      "scales": [
+        "none"
+      ]
+    }
+  ],
+  "problems": []
+}
