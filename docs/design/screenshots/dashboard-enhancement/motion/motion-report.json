@@ -1,0 +1,343 @@
+{
+  "strict": true,
+  "overlays": [
+    {
+      "name": "customer menu drawer (390)",
+      "reduced": false,
+      "open": {
+        "frames": 32,
+        "animated": true,
+        "settledMs": 211,
+        "minOpacity": 0,
+        "firstFrame": {
+          "t": 12,
+          "o": 0,
+          "tr": "24px",
+          "sc": "none",
+          "bd": 0,
+          "shown": true
+        },
+        "translates": [
+          "24px",
+          "21.6065px",
+          "14.2687px",
+          "9.43135px"
+        ]
+      },
+      "close": {
+        "frames": 31,
+        "animated": true,
+        "settledMs": 169,
+        "minOpacity": 0.1721,
+        "firstFrame": {
+          "t": 22,
+          "o": 1,
+          "tr": "0px",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "0px",
+          "0.540149px",
+          "1.91631px",
+          "3.91925px"
+        ]
+      }
+    },
+    {
+      "name": "customer menu drawer (390)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 21,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "account dropdown (1440)",
+      "reduced": false,
+      "open": {
+        "frames": 31,
+        "animated": true,
+        "settledMs": 153,
+        "minOpacity": 0,
+        "firstFrame": {
+          "t": 10,
+          "o": 0,
+          "tr": "0px -4px",
+          "sc": "none",
+          "bd": null,
+          "shown": true
+        },
+        "translates": [
+          "0px -4px",
+          "0px -3.19857px",
+          "0px -1.79519px",
+          "0px -1.07257px"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "log-out confirmation (1440)",
+      "reduced": false,
+      "open": {
+        "frames": 28,
+        "animated": true,
+        "settledMs": 278,
+        "minOpacity": 0,
+        "firstFrame": {
+          "t": 78,
+          "o": 0,
+          "tr": "0px 8px",
+          "sc": "none",
+          "bd": 0,
+          "shown": true
+        },
+        "translates": [
+          "0px 8px",
+          "0px 7.20025px",
+          "0px 4.74161px",
+          "0px 3.14261px"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": true,
+        "settledMs": 149,
+        "minOpacity": 0.172636,
+        "firstFrame": {
+          "t": 14,
+          "o": 1,
+          "tr": "0px",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "0px",
+          "0px 0.17896px",
+          "0px 0.640352px",
+          "0px 1.30398px"
+        ]
+      }
+    },
+    {
+      "name": "admin drawer (390)",
+      "reduced": false,
+      "open": {
+        "frames": 31,
+        "animated": true,
+        "settledMs": 204,
+        "minOpacity": 0,
+        "firstFrame": {
+          "t": 18,
+          "o": 0,
+          "tr": "-24px",
+          "sc": "none",
+          "bd": 0,
+          "shown": true
+        },
+        "translates": [
+          "-24px",
+          "-21.595px",
+          "-14.2566px",
+          "-9.42428px"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": true,
+        "settledMs": 161,
+        "minOpacity": 0.000675542,
+        "firstFrame": {
+          "t": 15,
+          "o": 1,
+          "tr": "0px",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "0px",
+          "-0.535912px",
+          "-1.9194px",
+          "-3.92332px"
+        ]
+      }
+    },
+    {
+      "name": "account dropdown (1440)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 8,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": null,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "log-out confirmation (1440)",
+      "reduced": true,
+      "open": {
+        "frames": 28,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 62,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    },
+    {
+      "name": "admin drawer (390)",
+      "reduced": true,
+      "open": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 1,
+        "firstFrame": {
+          "t": 17,
+          "o": 1,
+          "tr": "none",
+          "sc": "none",
+          "bd": 1,
+          "shown": true
+        },
+        "translates": [
+          "none"
+        ]
+      },
+      "close": {
+        "frames": 32,
+        "animated": false,
+        "settledMs": 0,
+        "minOpacity": 0
+      }
+    }
+  ],
+  "hover": [
+    {
+      "reduced": false,
+      "rest": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.08) 0px 1px 3px 0px"
+      },
+      "hovered": {
+        "tr": "0px -2px",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.1) 0px 4px 16px 0px"
+      }
+    },
+    {
+      "reduced": true,
+      "rest": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.08) 0px 1px 3px 0px"
+      },
+      "hovered": {
+        "tr": "none",
+        "sh": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(41, 45, 41, 0.1) 0px 4px 16px 0px"
+      }
+    }
+  ],
+  "badge": [
+    {
+      "reduced": false,
+      "scales": [
+        "1",
+        "1.10109",
+        "1.18288",
+        "1.21947",
+        "1.23832",
+        "1.24742",
+        "1.25",
+        "1.20052",
+        "1.11217",
+        "1.06702",
+        "1.04007",
+        "1.02284",
+        "1.01163",
+        "1.00473",
+        "1.0011",
+        "none"
+      ]
+    },
+    {
+      "reduced": false,
+      "onLoad": {
+        "bumps": 0,
+        "badge": "1"
+      }
+    },
+    {
+      "reduced": true,
+      "scales": [
+        "none"
+      ]
+    },
+    {
+      "reduced": true,
+      "onLoad": {
+        "bumps": 0,
+        "badge": "1"
+      }
+    }
+  ],
+  "problems": []
+}
